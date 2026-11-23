@@ -1487,7 +1487,7 @@ html.has-sk-cursor [contenteditable] {
 }
 
 /* =========================================================
-   THE CLAN SECTION & UNMASK CARDS
+   THE CLAN SECTION & TEAM CARDS
    ========================================================= */
 .clan-section {
   padding: clamp(80px, 10vw, 140px) var(--pad-x);
@@ -1504,32 +1504,31 @@ html.has-sk-cursor [contenteditable] {
   max-width: 520px;
 }
 
-.clan-founders {
+/* Clan Grid: 5 Equal Cards (3 cols desktop with row 2 centered, 2 cols tablet, 1 col mobile) */
+.clan-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 4.5vw, 64px);
-  max-width: 1160px;
-  margin: 0 auto clamp(48px, 6vw, 84px);
-}
-.clan-leads {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(24px, 3.5vw, 44px);
 }
+.clan-grid .clan-card {
+  grid-column: span 2;
+}
+.clan-grid .clan-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.clan-grid .clan-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
 
-/* Unmask Card */
+/* Clan Card */
 .clan-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-.clan-card.clan-founder {
-  border-top: 3px solid var(--gold);
-  padding-top: 24px;
-}
 
-/* Photo Frame & Hood Mechanics */
+/* Photo Frame (Plain 4:5, Full Colour, No Grayscale, No Hover Effects) */
 .clan-photo-frame {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -1547,7 +1546,7 @@ html.has-sk-cursor [contenteditable] {
   align-items: center;
   justify-content: center;
   background: var(--paper);
-  z-index: 1;
+  z-index: 0;
 }
 .clan-initials {
   font-size: clamp(68px, 8vw, 104px);
@@ -1572,136 +1571,7 @@ html.has-sk-cursor [contenteditable] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1);
-  transform: scale(1);
   z-index: 1;
-  transition: filter 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-}
-
-/* Hood Panels */
-.hood-panel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background: var(--ink);
-  z-index: 2;
-  pointer-events: none;
-}
-.hood-top {
-  top: 0;
-  height: 30%;
-  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
-}
-.hood-num {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.64);
-}
-
-.hood-bottom {
-  top: 42%;
-  bottom: 0;
-  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.05s;
-}
-.hood-belt {
-  position: absolute;
-  top: 32px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hood-knot {
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-  background: var(--gold);
-}
-
-.hood-hint {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  transition: opacity 0.3s ease;
-}
-.desktop-hint { display: block; }
-.touch-hint { display: none; }
-@media (hover: none) {
-  .desktop-hint { display: none; }
-  .touch-hint { display: block; }
-}
-
-/* Unmask Toggle Button */
-.unmask-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  z-index: 4;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.unmask-btn:hover {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-.unmask-btn .eye-closed { display: none; }
-.clan-card.is-open .unmask-btn .eye-open { display: none; }
-.clan-card.is-open .unmask-btn .eye-closed { display: block; }
-
-/* Unmask Trigger States */
-@media (hover: hover) {
-  .clan-card:hover .hood-top { transform: translateY(-100%); }
-  .clan-card:hover .hood-bottom { transform: translateY(100%); }
-  .clan-card:hover .clan-photo { filter: grayscale(0); transform: scale(1.03); }
-  .clan-card:hover .clan-rank { background: var(--gold); color: var(--ink); }
-  .clan-card:hover .hood-hint { opacity: 0; pointer-events: none; }
-}
-
-.clan-card:focus-within .hood-top,
-.clan-card.is-open .hood-top {
-  transform: translateY(-100%);
-}
-.clan-card:focus-within .hood-bottom,
-.clan-card.is-open .hood-bottom {
-  transform: translateY(100%);
-}
-.clan-card:focus-within .clan-photo,
-.clan-card.is-open .clan-photo {
-  filter: grayscale(0);
-  transform: scale(1.03);
-}
-.clan-card:focus-within .clan-rank,
-.clan-card.is-open .clan-rank {
-  background: var(--gold);
-  color: var(--ink);
-}
-.clan-card:focus-within .hood-hint,
-.clan-card.is-open .hood-hint {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Clan Info below frame */
@@ -1710,50 +1580,20 @@ html.has-sk-cursor [contenteditable] {
   flex-direction: column;
   gap: 12px;
 }
-.clan-rank-row {
-  display: flex;
-  align-items: center;
-}
-.clan-rank {
-  display: inline-flex;
-  min-height: 28px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition: background 0.3s ease, color 0.3s ease;
-}
 .clan-name {
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.05;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.1;
   margin: 0;
 }
-.clan-founder .clan-name {
-  font-size: clamp(32px, 3.2vw, 44px);
-}
-.clan-title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.clan-title {
-  font-size: 13px;
+.clan-role {
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-2);
 }
-.clan-roles {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-3);
-}
 .clan-move {
-  margin-top: 6px;
+  margin-top: 4px;
   padding: 14px 16px;
   background: var(--paper);
   border-radius: var(--radius);
@@ -1769,8 +1609,9 @@ html.has-sk-cursor [contenteditable] {
   margin-bottom: 4px;
 }
 .clan-move p {
-  font-size: 15px;
-  color: var(--ink);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-2);
   line-height: 1.5;
   font-weight: 500;
 }
@@ -2041,8 +1882,16 @@ html:not(.motion) .stat-label {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .clan-leads {
+  .clan-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .clan-grid .clan-card {
+    grid-column: auto;
+  }
+  .clan-grid .clan-card:nth-child(4),
+  .clan-grid .clan-card:nth-child(5) {
+    grid-column: auto;
   }
   .clan-code-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2068,9 +1917,12 @@ html:not(.motion) .stat-label {
 }
 
 @media (max-width: 640px) {
-  .clan-founders,
-  .clan-leads {
+  .clan-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .clan-name {
+    font-size: 20px;
   }
   .clan-tile {
     width: 56px;
