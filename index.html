@@ -31,6 +31,7 @@
 
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/hero-shatter.css">
 
   <script type="application/ld+json">
   {
@@ -71,6 +72,19 @@
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('motion');
     }
+  </script>
+  <!-- Screen-shatter intro: first visit only (add ?intro=1 to replay) -->
+  <script>
+    (function () {
+      var r = document.documentElement, seen;
+      if (!r.classList.contains('motion')) return;
+      try { seen = localStorage.getItem('pixelint-intro'); } catch (e) { seen = '1'; }
+      if (/[?&]intro=1/.test(location.search) || (!seen && !location.hash)) {
+        r.classList.add('shatter');
+        // If the animation file fails to load, show the page anyway
+        setTimeout(function () { if (!window.PIXELINT_INTRO) r.classList.remove('shatter'); }, 3000);
+      }
+    })();
   </script>
 </head>
 <body>
@@ -127,17 +141,7 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero bg-grid" id="top">
-      <div class="shuriken-field" aria-hidden="true">
-        <!-- Static fallback for reduced-motion / no-JS -->
-        <svg class="shuriken shuriken-static" style="left:192px;top:144px;width:18px;height:18px;"><use href="#shuriken"/></svg>
-        <svg class="shuriken shuriken-static" style="left:1104px;top:192px;width:16px;height:16px;"><use href="#shuriken"/></svg>
-        <svg class="shuriken shuriken-static" style="left:240px;top:576px;width:20px;height:20px;"><use href="#shuriken"/></svg>
-        <svg class="shuriken shuriken-static" style="left:960px;top:672px;width:16px;height:16px;"><use href="#shuriken"/></svg>
-      </div>
-
       <div class="wrap hero-inner">
-        <span class="badge pop" style="animation-delay:.05s"><svg class="shuriken badge-shuriken" width="14" height="14" aria-hidden="true"><use href="#shuriken"/></svg>Brand · Web · Apps · Social</span>
-
         <h1 class="display h1">
           <span class="line"><span style="animation-delay:.12s">We are</span></span>
           <span class="line"><span style="animation-delay:.26s">Creative</span></span>
@@ -545,6 +549,7 @@
 
   <script src="assets/js/projects.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/hero-shatter.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
 </body>
 </html>
